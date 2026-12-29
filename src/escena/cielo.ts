@@ -3,14 +3,14 @@ import * as THREE from 'three';
 /** Paleta del cielo según la elevación del sol (grados). Se interpola entre renglones. */
 const CLAVES: [number, string, string, string, string, number, number][] = [
   // elev, cenit, horizonte (lado del sol), horizonte opuesto, luz del sol, intensidad, exposición
-  [30, '#3f73b0', '#bfd0da', '#a8c2d6', '#fff0dc', 4.6, 0.98],
-  [12, '#3c6ca8', '#e6cfa8', '#afbdd0', '#ffdcaa', 4.7, 1.0],
-  [5, '#39609a', '#f5b87a', '#c2aebd', '#ffb870', 4.3, 1.04],
-  [1, '#335488', '#f4924e', '#b593ac', '#ff8a45', 2.5, 1.12],
-  [-1, '#2b4778', '#ee7a42', '#8f7ea6', '#ff6a30', 0, 1.25],
-  [-5, '#1a2f5b', '#d0613f', '#4d5688', '#ff6a30', 0, 1.55],
-  [-10, '#0d1a3a', '#8a4650', '#1f2b54', '#ff6a30', 0, 1.8],
-  [-18, '#060c1e', '#1f2440', '#0c1330', '#ff6a30', 0, 2.0],
+  [30, '#4678ad', '#c3d0d6', '#afc3d1', '#fff1e0', 3.7, 0.95],
+  [12, '#4672a6', '#e2d0b2', '#b3bfcc', '#ffe0b8', 3.7, 0.97],
+  [5, '#42669a', '#ecbd8c', '#bfb4bd', '#ffc68e', 3.3, 1.02],
+  [1, '#3b5987', '#e79f6c', '#a99aa9', '#ff9f62', 1.9, 1.1],
+  [-1, '#324a75', '#dc8a5c', '#83809a', '#ff8a50', 0, 1.55],
+  [-5, '#1f3154', '#a9674f', '#46527a', '#ff8a50', 0, 2.0],
+  [-10, '#101b35', '#4f4350', '#1f2b4a', '#ff8a50', 0, 2.2],
+  [-18, '#070d1c', '#1c2236', '#0d142a', '#ff8a50', 0, 2.3],
 ];
 
 export interface Luz {

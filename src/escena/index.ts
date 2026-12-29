@@ -121,7 +121,8 @@ export class Escena {
           .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMundo=(modelMatrix*vec4(position,1.)).xyz;');
         s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vMundo; uniform sampler2D uTex,uMan; vec3 gT;')
           .replace('#include <color_fragment>', `#include <color_fragment>
-            gT = texture2D(uTex,vMundo.xz*${esc.toFixed(2)}).rgb; float mm = texture2D(uMan,vMundo.xz*.09).b, mg = texture2D(uMan,vMundo.xz*.021+.3).b;
+            vec3 nn = abs(normalize(cross(dFdx(vMundo),dFdy(vMundo)))); vec2 wq = nn.y>.6 ? vMundo.xz : (nn.z>.6 ? vMundo.xy : vMundo.zy);
+            gT = texture2D(uTex,wq*${esc.toFixed(2)}).rgb; float mm = texture2D(uMan,wq*.09).b, mg = texture2D(uMan,wq*.021+.3).b;
             diffuseColor.rgb *= (.45+gT.b*1.15)*(.62+mm*.76)*(.7+mg*.6); ${extra}`)
           .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
             normal = normalize(normal + (viewMatrix*vec4((gT.r*2.-1.)*.8,0.,-(gT.g*2.-1.)*.8,0.)).xyz);`);

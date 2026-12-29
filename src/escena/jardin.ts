@@ -93,7 +93,7 @@ export function crearJardin(pasto: THREE.Texture, completo: boolean) {
   matPasto.onBeforeCompile = (s) => {
     s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `
       vec3 pa = texture2D(map,vMapUv).rgb; vec3 pb = texture2D(map,vMapUv*.237+.41).rgb; float pm = texture2D(map,vMapUv*.043).g;
-      diffuseColor.rgb *= mix(pa,pb,.35)*(.75+pm*1.5);`);
+      vec3 pc = mix(pa,pb,.35)*(.75+pm*1.5); diffuseColor.rgb *= mix(vec3(dot(pc,vec3(.3,.6,.1))),pc,.72)*vec3(.92,1.,.86);`);
   };
   const suelo = new THREE.Mesh(new THREE.PlaneGeometry(90, 60).rotateX(-Math.PI / 2).translate(6, y0, -30.26), matPasto);
   const uv = suelo.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 52, uv.getY(i) * 35);
@@ -172,7 +172,7 @@ export function crearJardin(pasto: THREE.Texture, completo: boolean) {
 
   // Luz cálida que la serie deja caer sobre las mesas
   const luces = (completo ? [[4, -6], [11.5, -6], [19, -7], [4, -14], [11.5, -14], [19, -15], [-6, -7]] : [[5, -8], [12, -8], [19, -10], [-5, -7]]).map(([x, z]) => {
-    const l = new THREE.PointLight('#ffb468', 0, 17, 1.7); l.position.set(x, 4.1, z); grupo.add(l); return l;
+    const l = new THREE.PointLight('#ffd0a0', 0, 16, 1.7); l.position.set(x, 4.1, z); grupo.add(l); return l;
   });
 
   return {
@@ -192,7 +192,7 @@ export function crearJardin(pasto: THREE.Texture, completo: boolean) {
       return vivo;
     },
     encender(k: number) {
-      luces.forEach((l) => (l.intensity = k * (completo ? 34 : 48)));
+      luces.forEach((l) => (l.intensity = k * (completo ? 21 : 30)));
       matFoco.color.set('#ffcf87').multiplyScalar(0.35 + k * 1.5);
       halo.material.opacity = k; halo.visible = k > 0.01;
       brillo.opacity = k; llama.color.set('#ffb45a').multiplyScalar(0.6 + k * 1.8);

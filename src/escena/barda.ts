@@ -41,7 +41,7 @@ export interface UniformesBarda {
   uCaja: { value: THREE.Vector4 }; uMano: { value: number };
 }
 
-export function materialBarda(enjarre: THREE.Texture, u: UniformesBarda, base = '#c8683a') {
+export function materialBarda(enjarre: THREE.Texture, u: UniformesBarda, base = '#b9704c') {
   const m = new THREE.MeshStandardMaterial({ color: base, roughness: 0.93, metalness: 0 });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u, { uEnj: { value: enjarre } });
@@ -81,7 +81,7 @@ export function materialBarda(enjarre: THREE.Texture, u: UniformesBarda, base = 
           float paso = smoothstep(.0,.035, frente - q.x - (brocha-.5)*.22 - .035*sin(q.y*19.));
           vec3 tinta = mix(texture2D(uA,q).rgb, texture2D(uB,q).rgb, paso);
           float gasto = smoothstep(.60,.76,medio*.55+gEnj.b*.45);
-          gPint = dentro*(1.-gasto*.55);
+          gPint = dentro*(1.-gasto*mix(.6,.13,smoothstep(.05,.35,orilla)));
           tinta *= .84+.30*(brocha-.32)+.22*(macro-.45);
           diffuseColor.rgb = mix(diffuseColor.rgb, tinta*(.80+.38*gEnj.b), gPint);
         }`)
@@ -109,7 +109,7 @@ export function crearBarda(enjarre: THREE.Texture, u: UniformesBarda) {
     return top[0].y;
   };
   const partes: THREE.BufferGeometry[] = [muro.toNonIndexed()];
-  const pilastra = (x: number, ancho = 0.34, saliente = 0.055) => {
+  const pilastra = (x: number, ancho = 0.34, saliente = 0.03) => {
     const h = alturaEn(x) + 0.3;
     partes.push(new THREE.BoxGeometry(ancho, h - 0.02, GROSOR + saliente * 2).translate(x, h / 2 - 0.3, -GROSOR / 2).toNonIndexed());
   };
@@ -119,7 +119,7 @@ export function crearBarda(enjarre: THREE.Texture, u: UniformesBarda) {
   const matBarda = materialBarda(enjarre, u);
   const cuerpo = new THREE.Mesh(mergeGeometries(partes), matBarda);
   cuerpo.castShadow = cuerpo.receiveShadow = true;
-  const baja = new THREE.Mesh(new THREE.BoxGeometry(30, 2.75, 0.24).translate(VANO.x0 - 15.5, 1.07, -GROSOR / 2), materialBarda(enjarre, u, '#a8432c'));
+  const baja = new THREE.Mesh(new THREE.BoxGeometry(30, 2.75, 0.24).translate(VANO.x0 - 15.5, 1.07, -GROSOR / 2), materialBarda(enjarre, u, '#94503c'));
   baja.castShadow = baja.receiveShadow = true;
 
   const oscuro = new THREE.MeshStandardMaterial({ color: '#4a2a20', roughness: 0.82 });

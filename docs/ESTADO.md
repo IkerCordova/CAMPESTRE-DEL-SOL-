@@ -1,22 +1,22 @@
-# Dónde quedó el proyecto (en pausa, sin terminar)
+# Dónde quedó el proyecto (sin terminar)
 
 **Concepto:** en México las fiestas se anuncian pintadas en una barda; aquí rotulas la tuya en la barda del
 salón, con la hora real de la puesta del sol de tu fecha. El scroll es un solo recorrido: calle, barda, portón, jardín, mesas.
 
-## Funciona
-- Escena 3D completa de cinco paradas, comprobada en una captura de 1280×720 con movimiento reducido (`docs/avance/primera-vuelta.jpg`).
-- Hora del sol, fechas y mensaje de WhatsApp: 32 pruebas pasan (`npm test`); TypeScript sin errores.
-- `npm run dev` y `npx vite build`.
+**Muestra privada:** https://claude.ai/artifact/MscnF6Ex1pS7dXct2EGVax (se genera con `npm run build:previa`; lleva aviso de propuesta).
 
-## Falta para poder entregarlo
-1. `scripts/prerender.mjs` y `scripts/un-archivo.mjs` no existen: `npm run build` falla en ese paso.
-2. Las 4 imágenes de `src/ui/img/` son cuadros grises: hay que retratarlas desde la escena.
-3. Nada se ha revisado en teléfono, ni las secciones «Recado», «Cómo llegar» y pie.
-4. Sin probar: animación con movimiento normal, arrastre del sol, «Guardar mi barda», envío del recado, teclado, contraste, rendimiento.
-5. SEO: datos estructurados, Open Graph, sitemap.
+## Hecho y comprobado en Chromium
+- Las cinco escenas en 1280×720 y 390×844, con movimiento reducido. Sin desborde horizontal.
+- En teléfono emulado con movimiento normal: nombres, tipo, fecha, hora, «Guardar mi barda», preguntas y enlace de WhatsApp. Sin errores de consola.
+- 32 pruebas de lógica, TypeScript sin errores, contenido legible sin JavaScript, datos estructurados.
 
-## Defectos vistos en la primera captura
-- Naranja demasiado saturado; bajar la barda hacia el teja real. Noche con rosa y morado excesivos.
-- El desgaste de la pintura se come los nombres; línea negra en la unión de las pilastras.
-- Banqueta con vetas estiradas; las sombras detrás del texto muestran su borde.
-- En «mesas» se ve suelo morado más allá de la barda.
+## Falta
+1. Probar en teléfonos reales: fluidez, batería, Safari de iPhone.
+2. Revisar cuadro por cuadro los viajes entre escenas, sobre todo el cruce del portón.
+3. Accesibilidad (teclado, lector, contraste sobre la escena), rendimiento medido, tabletas, teléfono acostado.
+4. Imagen para compartir y sitemap, cuando haya dominio (`negocio.dominio`).
+5. Fotos reales, logotipo y datos del salón (ver `INVESTIGACION.md`).
+
+## Detalles por pulir
+- Línea fina en la unión de las pilastras. En «jardín» de escritorio, el texto pequeño roza los manteles.
+- Al cambiar una escena o una imagen fija, volver a correr `npm run carteles` con `vite preview` abierto.

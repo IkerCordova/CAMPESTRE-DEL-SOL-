@@ -8,7 +8,7 @@ export function PerfilBarda() {
       <g transform="matrix(1 0 0 -1 0 5.6)">
         <path d="M-40 0V2.75H-11.1V3.2H-10.6V0Z" fill="var(--teja)" /><path d={PERFIL} fill="var(--teja)" stroke="#4a2a20" strokeWidth=".17" />
         <path d="M-12 -1H40V.1H-12Z" fill="var(--teja)" />
-        {[-6.78, -3.52, 5.55, 14.85, 24.2].map((x, i) => <circle key={x} cx={x} cy={[3.6, 4.16, 5.12, 5.3, 5.47][i]} r=".19" fill="#c9ab93" />)}
+        {[-6.78, -3.52, 5.55, 14.85, 24.2].map((x, i) => <circle key={x} cx={x} cy={[3.5, 4.06, 5.04, 5.22, 5.4][i]} r=".19" fill="#c9ab93" />)}
       </g>
     </svg>
   );
@@ -33,7 +33,7 @@ export function Fachada() {
         <path d="M-11.1 0V3.2H-10.6V0Z" fill="var(--teja)" />
         <path d={PERFIL} fill="var(--teja)" stroke="#4a2a20" strokeWidth=".13" />
         <path d="M-7 0H60V1H-7Z" fill="#9c4a2b" /><path d="M-7 1.05H-2M-2 .99H4M4 1.05H11M11 .99H60" stroke="#ecebe4" strokeWidth=".09" />
-        {[-6.78, -3.52, 5.55, 14.85].map((x, i) => <circle key={x} cx={x} cy={[3.6, 4.16, 5.12, 5.3][i]} r=".2" fill="#c9ab93" />)}
+        {[-6.78, -3.52, 5.55, 14.85].map((x, i) => <circle key={x} cx={x} cy={[3.5, 4.06, 5.04, 5.22][i]} r=".2" fill="#c9ab93" />)}
         <path d="M-60 -.75H60V0H-60Z" fill="#8d8b86" />
       </g>
     </svg>

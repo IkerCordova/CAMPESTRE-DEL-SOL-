@@ -12,6 +12,9 @@ import nocheAngosto from './img/noche-angosto.webp';
 
 /** Minutos respecto a la puesta del sol en cada parada. La parada 1 la manda el control de hora. */
 const RELOJ = [-62, 0, 9, 27, 36];
+/** Compilación de muestra con enlace: vive en un marco que no permite descargas. */
+const PREVIA = import.meta.env.MODE === 'previa';
+type Hot = { snapshot(f: () => unknown): void; ready(f: (d: unknown) => void): void };
 const RANGO = { min: -150, max: 40 };
 
 export function App() {
@@ -30,6 +33,16 @@ export function App() {
     setMinimo(aIso(hoy));
     setEv((e) => (e.fecha ? e : { ...e, fecha: sabadoSugerido(hoy) }));
   }, []);
+
+  // En la muestra, conserva lo escrito cuando se publica una versión nueva
+  const guardado = useRef({ ev, minuto }); guardado.current = { ev, minuto };
+  useEffect(() => {
+    const hot = PREVIA ? (window as unknown as { claude?: { hot?: Hot } }).claude?.hot : undefined;
+    hot?.snapshot(() => guardado.current);
+    hot?.ready((d) => { const g = d as Partial<typeof guardado.current> | null; if (g?.ev?.nombres !== undefined) { setEv(g.ev); setMinuto(g.minuto ?? -34); } });
+  }, []);
+  const dialogo = useRef<HTMLDialogElement>(null);
+  const [imagen, setImagen] = useState('');
 
   const fecha = leer(ev.fecha);
   const pasada = !!fecha && !!minimo && ev.fecha < minimo;
@@ -77,6 +90,10 @@ export function App() {
   const guardarBarda = async () => {
     const blob = await escena.current?.retrato();
     if (!blob) return di('No se pudo crear la imagen en este equipo. Toma una captura de pantalla.');
+    if (PREVIA) {
+      setImagen((v) => { if (v) URL.revokeObjectURL(v); return URL.createObjectURL(blob); });
+      dialogo.current?.showModal(); return;
+    }
     const archivo = new File([blob], 'mi-barda-campestre-del-sol.jpg', { type: 'image/jpeg' });
     if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [archivo] })) {
       try { await navigator.share({ files: [archivo] }); return; } catch (x) { if ((x as Error).name === 'AbortError') return; }
@@ -218,6 +235,11 @@ export function App() {
         <p>{negocio.calle}, {negocio.colonia}, {negocio.ciudad}, {negocio.estado}<br /><a href={`tel:${negocio.telefono}`}>{negocio.telefonoVisible}</a></p>
         <p>La hora de la puesta del sol se calcula para Xalisco con las ecuaciones de la NOAA. Lo que escribes aquí se queda en tu equipo hasta que tú envías el recado.</p>
       </div></footer>
+      {PREVIA && <p className="previa">Propuesta de diseño. No es el sitio oficial del salón.</p>}
+      {PREVIA && <dialog ref={dialogo} aria-label="Tu barda">
+        {imagen && <img src={imagen} alt="Tu barda rotulada" />}
+        <p>Para guardarla, deja presionada la imagen. En computadora, haz clic derecho.</p>
+        <button type="button" className="boton" onClick={() => dialogo.current?.close()}>Cerrar</button></dialog>}
       <div className="aviso" role="status" data-ver={!!aviso}>{aviso}</div>
     </>
   );
