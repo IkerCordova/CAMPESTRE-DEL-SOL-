@@ -41,7 +41,7 @@ export interface UniformesBarda {
   uCaja: { value: THREE.Vector4 }; uMano: { value: number };
 }
 
-export function materialBarda(enjarre: THREE.Texture, u: UniformesBarda, base = '#b9704c') {
+export function materialBarda(enjarre: THREE.Texture, u: UniformesBarda, base = '#ad7a62') {
   const m = new THREE.MeshStandardMaterial({ color: base, roughness: 0.93, metalness: 0 });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u, { uEnj: { value: enjarre } });
@@ -113,16 +113,16 @@ export function crearBarda(enjarre: THREE.Texture, u: UniformesBarda) {
     const h = alturaEn(x) + 0.3;
     partes.push(new THREE.BoxGeometry(ancho, h - 0.02, GROSOR + saliente * 2).translate(x, h / 2 - 0.3, -GROSOR / 2).toNonIndexed());
   };
-  [-6.78, -4.62, -3.52, 0.9, 5.55, 10.2, 14.85, 19.5, 24.2].forEach((x) => pilastra(x));
+  [-6.78, 19.5, 24.2].forEach((x) => pilastra(x));
   // pilar y barda baja al otro lado del portón
   partes.push(new THREE.BoxGeometry(0.5, 3.4, 0.5).translate(VANO.x0 - 0.25, 1.4, -GROSOR / 2).toNonIndexed());
   const matBarda = materialBarda(enjarre, u);
   const cuerpo = new THREE.Mesh(mergeGeometries(partes), matBarda);
   cuerpo.castShadow = cuerpo.receiveShadow = true;
-  const baja = new THREE.Mesh(new THREE.BoxGeometry(30, 2.75, 0.24).translate(VANO.x0 - 15.5, 1.07, -GROSOR / 2), materialBarda(enjarre, u, '#94503c'));
+  const baja = new THREE.Mesh(new THREE.BoxGeometry(30, 2.75, 0.24).translate(VANO.x0 - 15.5, 1.07, -GROSOR / 2), materialBarda(enjarre, u, '#8a5a49'));
   baja.castShadow = baja.receiveShadow = true;
 
-  const oscuro = new THREE.MeshStandardMaterial({ color: '#4a2a20', roughness: 0.82 });
+  const oscuro = new THREE.MeshStandardMaterial({ color: '#54352a', roughness: 0.82 });
   const tapas = [
     cornisa(top, 0.085, 0.07),
     new THREE.BoxGeometry(0.62, 0.1, 0.62).translate(VANO.x0 - 0.25, 3.15, -GROSOR / 2).toNonIndexed(),

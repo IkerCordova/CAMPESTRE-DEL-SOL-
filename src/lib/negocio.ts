@@ -17,6 +17,8 @@ export const negocio = {
   lat: 21.4608908,
   lon: -104.9005632,
   mapa: 'https://www.google.com/maps?cid=4651574202979383092',
+  /** Google Maps, leído a través de dos directorios (dic 2026). Actualizar con la ficha antes de publicar. */
+  calificacion: { valor: 4.4, resenas: 30 },
   /** Nayarit, salvo Bahía de Banderas, usa UTC-7 todo el año. */
   utc: -7,
   /** Dominio final. Vacío = no se emiten canonical ni imagen absoluta. */

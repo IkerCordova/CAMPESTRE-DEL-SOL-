@@ -99,7 +99,7 @@ export function crearJardin(pasto: THREE.Texture, completo: boolean) {
   const uv = suelo.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 52, uv.getY(i) * 35);
   suelo.receiveShadow = true; grupo.add(suelo);
 
-  const tela = new THREE.MeshStandardMaterial({ color: '#f1ede3', roughness: 0.88, side: THREE.DoubleSide });
+  const tela = new THREE.MeshStandardMaterial({ color: '#f3ebdc', emissive: '#ff9d52', emissiveIntensity: 0, roughness: 0.88, side: THREE.DoubleSide });
   const varios = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, side: THREE.DoubleSide });
   const vidrio = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.08, metalness: 0, transparent: true, opacity: 0.28, depthWrite: false, envMapIntensity: 2 });
   const llama = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb45a').multiplyScalar(2.2), toneMapped: false });
@@ -159,6 +159,11 @@ export function crearJardin(pasto: THREE.Texture, completo: boolean) {
     postes.push(new THREE.CylinderGeometry(0.045, 0.055, 4.6, 12).translate(x + 0.6, 2.3 + y0, -21.6));
   });
   for (let i = 0; i < xs.length - 1; i++) serie(new THREE.Vector3(xs[i] + 0.6, 4.5, -21.6), new THREE.Vector3(xs[i + 1] + 0.6, 4.5, -21.6), 0.4);
+  // Entrada: una guía de focos de pilar a pilar, lo primero que se ve al abrir el portón
+  [-1.6, -4.2, -6.8, -9.4, -12, -14.6].forEach((z, i) => {
+    serie(new THREE.Vector3(-11.4, 3.5, z), new THREE.Vector3(-6.2, 3.5, z), 0.2 + (i % 2) * 0.06);
+    for (const x of [-11.4, -6.2]) postes.push(new THREE.CylinderGeometry(0.035, 0.045, 3.5, 10).translate(x, 1.75, z));
+  });
   const negro = new THREE.MeshStandardMaterial({ color: '#1a1815', roughness: 0.8 });
   grupo.add(new THREE.Mesh(junta(cable), negro));
   const mp = new THREE.Mesh(junta(postes), new THREE.MeshStandardMaterial({ color: '#54402e', roughness: 0.9 })); mp.castShadow = true; grupo.add(mp);
@@ -174,6 +179,9 @@ export function crearJardin(pasto: THREE.Texture, completo: boolean) {
   const luces = (completo ? [[4, -6], [11.5, -6], [19, -7], [4, -14], [11.5, -14], [19, -15], [-6, -7]] : [[5, -8], [12, -8], [19, -10], [-5, -7]]).map(([x, z]) => {
     const l = new THREE.PointLight('#ffd0a0', 0, 16, 1.7); l.position.set(x, 4.1, z); grupo.add(l); return l;
   });
+
+  const zaguan = new THREE.PointLight('#ffc78e', 0, 15, 1.6); zaguan.position.set(-8.8, 2.9, -3.4);
+  const fondo = new THREE.PointLight('#ffc78e', 0, 26, 1.4); fondo.position.set(-8.8, 3.1, -13); grupo.add(zaguan, fondo);
 
   return {
     grupo,
@@ -193,6 +201,7 @@ export function crearJardin(pasto: THREE.Texture, completo: boolean) {
     },
     encender(k: number) {
       luces.forEach((l) => (l.intensity = k * (completo ? 21 : 30)));
+      zaguan.intensity = k * 30; fondo.intensity = k * 34; tela.emissiveIntensity = k * 0.085;
       matFoco.color.set('#ffcf87').multiplyScalar(0.35 + k * 1.5);
       halo.material.opacity = k; halo.visible = k > 0.01;
       brillo.opacity = k; llama.color.set('#ffb45a').multiplyScalar(0.6 + k * 1.8);

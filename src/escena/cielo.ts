@@ -4,9 +4,9 @@ import * as THREE from 'three';
 const CLAVES: [number, string, string, string, string, number, number][] = [
   // elev, cenit, horizonte (lado del sol), horizonte opuesto, luz del sol, intensidad, exposición
   [30, '#4678ad', '#c3d0d6', '#afc3d1', '#fff1e0', 3.7, 0.95],
-  [12, '#4672a6', '#e2d0b2', '#b3bfcc', '#ffe0b8', 3.7, 0.97],
-  [5, '#42669a', '#ecbd8c', '#bfb4bd', '#ffc68e', 3.3, 1.02],
-  [1, '#3b5987', '#e79f6c', '#a99aa9', '#ff9f62', 1.9, 1.1],
+  [12, '#4672a6', '#e2d0b2', '#b3bfcc', '#ffe6c8', 3.7, 0.97],
+  [5, '#42669a', '#ecbd8c', '#bfb4bd', '#ffd2a4', 3.3, 1.02],
+  [1, '#3b5987', '#e79f6c', '#a99aa9', '#ffb27e', 1.9, 1.1],
   [-1, '#324a75', '#dc8a5c', '#83809a', '#ff8a50', 0, 1.55],
   [-5, '#1f3154', '#a9674f', '#46527a', '#ff8a50', 0, 2.0],
   [-10, '#101b35', '#4f4350', '#1f2b4a', '#ff8a50', 0, 2.2],

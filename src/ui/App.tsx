@@ -156,7 +156,7 @@ export function App() {
               <div className="campo campo-hora">
                 <label htmlFor="hora">Mueve el sol <output htmlFor="hora fecha">{puesta === null ? '' : hora(puesta + minuto)}</output></label>
                 <input id="hora" type="range" min={RANGO.min} max={RANGO.max} step={1} value={minuto} aria-valuetext={puesta === null ? undefined : hora(puesta + minuto)} onChange={(e) => setMinuto(+e.target.value)} />
-                <p className="nota" aria-live="polite">{puesta === null ? 'Elige una fecha para calcular la puesta del sol.' : `Ese día el sol se mete a las ${hora(puesta)} Los cerros lo tapan un poco antes.`}</p>
+                <p className="nota" aria-live="polite">{puesta === null ? 'Elige una fecha para calcular la puesta del sol.' : `Ese día el sol se mete a las ${hora(puesta)} Los cerros pueden taparlo antes.`}</p>
               </div>
               <div className="acciones">
                 <a className="boton" href="#recado">Preguntar si está libre</a>
@@ -222,7 +222,8 @@ export function App() {
             <h2 id="t-llegar">Busca la barda color teja</h2>
             <div className="llegar-rejilla">
               <p>Remate ondulado, esferas de cantera y dos araucarias altas que asoman desde la calle.</p>
-              <address>{negocio.calle}, {negocio.colonia}<br />{negocio.cp} {negocio.ciudad}, {negocio.estado}</address>
+              <div><address>{negocio.calle}, {negocio.colonia}<br />{negocio.cp} {negocio.ciudad}, {negocio.estado}</address>
+                <p className="nota">{negocio.calificacion.valor} de 5 en Google Maps, con {negocio.calificacion.resenas} reseñas.</p></div>
               <p className="acciones"><a className="boton fuerte" href={urlMapa} target="_blank" rel="noopener">Abrir en Google Maps</a></p>
             </div>
           </div>
@@ -234,8 +235,7 @@ export function App() {
         <p className="pie-marca">Campestre del Sol</p>
         <p>{negocio.calle}, {negocio.colonia}, {negocio.ciudad}, {negocio.estado}<br /><a href={`tel:${negocio.telefono}`}>{negocio.telefonoVisible}</a></p>
         <p>La hora de la puesta del sol se calcula para Xalisco con las ecuaciones de la NOAA. Lo que escribes aquí se queda en tu equipo hasta que tú envías el recado.</p>
-      </div></footer>
-      {PREVIA && <p className="previa">Propuesta de diseño. No es el sitio oficial del salón.</p>}
+      </div>{PREVIA && <p className="previa">Propuesta de diseño. No es el sitio oficial del salón.</p>}</footer>
       {PREVIA && <dialog ref={dialogo} aria-label="Tu barda">
         {imagen && <img src={imagen} alt="Tu barda rotulada" />}
         <p>Para guardarla, deja presionada la imagen. En computadora, haz clic derecho.</p>
